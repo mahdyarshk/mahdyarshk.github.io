@@ -1,6 +1,6 @@
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const revealItems = document.querySelectorAll('.reveal, .focus-card, .skill-card, .role-card');
+const revealItems = document.querySelectorAll('.reveal, .focus-card, .skill-card, .role-card, .org-card, .language-card');
 if (prefersReducedMotion) {
   revealItems.forEach((item) => item.classList.add('is-visible'));
 } else {
@@ -20,7 +20,7 @@ const terminalOutput = document.querySelector('#terminal-output');
 const terminalLines = [
   '$ init portfolio',
   '$ designing reliable systems',
-  '$ connecting APIs, devices, and users',
+  '$ connecting services, users, and devices',
   '$ shipping practical software'
 ];
 
