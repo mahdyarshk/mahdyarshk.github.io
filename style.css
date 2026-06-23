@@ -19,7 +19,7 @@
   --space-md: 1.25rem;
   --space-lg: 2rem;
   --space-xl: 3.25rem;
-  --space-2xl: 6.75rem;
+  --space-2xl: 8.25rem;
   --radius-card: 9px;
   --radius-sm: 6px;
   --nav-height: 64px;
@@ -288,7 +288,7 @@ p { color: var(--muted); }
 .panel--wide p,
 .contact-panel p { max-width: 1040px; font-size: 1.08rem; }
 
-.section-heading { margin-bottom: var(--space-xl); }
+.section-heading { margin-bottom: 4rem; }
 .section-heading h2 { max-width: none; }
 section + section { margin-top: var(--space-2xl); }
 #focus,
@@ -296,7 +296,7 @@ section + section { margin-top: var(--space-2xl); }
 #experience,
 #contact { scroll-margin-top: 96px; }
 
-.card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); margin-bottom: var(--space-sm); }
+.card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); margin-bottom: var(--space-md); }
 .card-grid--focus { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .focus-card,
@@ -304,13 +304,15 @@ section + section { margin-top: var(--space-2xl); }
 .role-card { min-height: 100%; padding: var(--space-lg); transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease; }
 
 .skill-card {
-  background: linear-gradient(145deg, #101927, #09101a);
-  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.34), inset 0 0 0 1px rgba(255, 255, 255, 0.025);
+  border-color: rgba(122, 159, 190, 0.26);
+  background-color: #0c1420;
+  background-image: none;
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.035);
 }
 
 .focus-card:hover,
 .role-card:hover { transform: translateY(-4px); border-color: rgba(34, 211, 238, 0.46); background: linear-gradient(145deg, rgba(20, 31, 48, 0.96), rgba(8, 13, 22, 0.88)); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.32), 0 0 28px rgba(34, 211, 238, 0.08); }
-.skill-card:hover { transform: translateY(-4px); border-color: rgba(34, 211, 238, 0.46); background: linear-gradient(145deg, #122033, #0a121e); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.34), 0 0 28px rgba(34, 211, 238, 0.08); }
+.skill-card:hover { transform: translateY(-4px); border-color: rgba(34, 211, 238, 0.46); background-color: #0f1928; background-image: none; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.34), 0 0 28px rgba(34, 211, 238, 0.08); }
 .focus-card span { display: block; margin: var(--space-sm) 0 var(--space-xs); color: var(--orange); font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; }
 .focus-card p,
 .skill-card p,
@@ -358,7 +360,7 @@ section + section { margin-top: var(--space-2xl); }
 }
 
 @media (max-width: 720px) {
-  :root { --space-2xl: 4.25rem; }
+  :root { --space-2xl: 5rem; }
   .topbar { align-items: center; }
   .nav { display: none; }
   .section-shell,
@@ -376,6 +378,7 @@ section + section { margin-top: var(--space-2xl); }
   .card-grid,
   .card-grid--focus,
   .role-card { grid-template-columns: 1fr; }
+  .section-heading { margin-bottom: var(--space-xl); }
   .focus-card,
   .skill-card,
   .role-card { padding: var(--space-md); }
