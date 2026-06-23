@@ -6,7 +6,7 @@ Static one-page portfolio for [mahdyarshk.github.io](https://mahdyarshk.github.i
 
 - `index.html` - semantic one-page portfolio content
 - `style.css` - responsive dark pixel/cyber-night styling
-- `script.js` - lightweight typing, reveal, pointer glow, and background animations
+- `script.js` - lightweight terminal typing, reveal, pointer glow, and background animations
 - `assets/header.jpg` - local visual inspiration from the GitHub profile header
 - `assets/profile.jpg` - pixel-art profile portrait used in the hero card
 

@@ -16,45 +16,49 @@ if (prefersReducedMotion) {
   revealItems.forEach((item) => observer.observe(item));
 }
 
-const typedLine = document.querySelector('#typed-line');
-if (typedLine && !prefersReducedMotion) {
-  const phrases = [
-    'Building practical, reliable software systems.',
-    'Designing backend services that stay maintainable.',
-    'Connecting services, users, and devices.'
-  ];
-  let phraseIndex = 0;
-  let charIndex = 0;
-  let deleting = false;
+const terminalOutput = document.querySelector('#terminal-output');
+const terminalLines = [
+  '$ init portfolio',
+  '$ designing reliable systems',
+  '$ connecting APIs, devices, and users',
+  '$ shipping practical software'
+];
 
-  const type = () => {
-    const phrase = phrases[phraseIndex];
-    typedLine.textContent = phrase.slice(0, charIndex);
+if (terminalOutput) {
+  if (prefersReducedMotion) {
+    terminalOutput.innerHTML = terminalLines.map((line) => `<div class="terminal__line">${line}</div>`).join('');
+  } else {
+    let lineIndex = 0;
+    let charIndex = 0;
+    const renderedLines = [];
 
-    if (!deleting && charIndex < phrase.length) {
-      charIndex += 1;
-      window.setTimeout(type, 42);
-      return;
-    }
+    const typeLine = () => {
+      const current = terminalLines[lineIndex];
+      const partial = current.slice(0, charIndex);
+      terminalOutput.innerHTML = [
+        ...renderedLines.map((line) => `<div class="terminal__line">${line}</div>`),
+        `<div class="terminal__line">${partial}<span class="caret" aria-hidden="true"></span></div>`
+      ].join('');
 
-    if (!deleting && charIndex === phrase.length) {
-      deleting = true;
-      window.setTimeout(type, 1600);
-      return;
-    }
+      if (charIndex < current.length) {
+        charIndex += 1;
+        window.setTimeout(typeLine, 34);
+        return;
+      }
 
-    if (deleting && charIndex > 0) {
-      charIndex -= 1;
-      window.setTimeout(type, 22);
-      return;
-    }
+      renderedLines.push(current);
+      lineIndex += 1;
+      charIndex = 0;
 
-    deleting = false;
-    phraseIndex = (phraseIndex + 1) % phrases.length;
-    window.setTimeout(type, 280);
-  };
+      if (lineIndex < terminalLines.length) {
+        window.setTimeout(typeLine, 360);
+      } else {
+        terminalOutput.innerHTML = renderedLines.map((line) => `<div class="terminal__line">${line}</div>`).join('');
+      }
+    };
 
-  type();
+    typeLine();
+  }
 }
 
 const pixelField = document.querySelector('.pixel-field');
@@ -80,10 +84,10 @@ if (!prefersReducedMotion) {
       glow.style.top = `${event.clientY}px`;
     }
 
-    const x = (event.clientX / window.innerWidth - 0.5) * 10;
-    const y = (event.clientY / window.innerHeight - 0.5) * 10;
+    const x = (event.clientX / window.innerWidth - 0.5) * 8;
+    const y = (event.clientY / window.innerHeight - 0.5) * 8;
     parallaxItems.forEach((item, index) => {
-      const strength = index === 0 ? 1 : -0.7;
+      const strength = index === 0 ? 1 : -0.65;
       item.style.transform = `translate3d(${x * strength}px, ${y * strength}px, 0)`;
     });
   }, { passive: true });
