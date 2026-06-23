@@ -294,6 +294,7 @@ section + section { margin-top: var(--space-2xl); }
 #focus,
 #skills,
 #experience,
+#education,
 #contact { scroll-margin-top: 96px; }
 
 .card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); margin-bottom: var(--space-md); }
@@ -320,6 +321,7 @@ section + section { margin-top: var(--space-2xl); }
 
 .timeline { display: grid; gap: var(--space-md); margin-bottom: var(--space-lg); }
 .role-card { display: grid; grid-template-columns: 1.35rem 1fr; gap: var(--space-md); align-items: start; }
+.education-card { background: linear-gradient(145deg, rgba(17, 25, 39, 0.94), rgba(8, 13, 22, 0.88)); }
 
 .contact-panel { overflow: hidden; background: radial-gradient(circle at 80% 0%, rgba(249, 115, 22, 0.18), transparent 24rem), linear-gradient(145deg, rgba(17, 25, 39, 0.94), rgba(8, 13, 22, 0.9)); }
 .contact-panel h2 { margin-bottom: var(--space-md); }
