@@ -1,6 +1,6 @@
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const revealItems = document.querySelectorAll('.reveal, .focus-card, .skill-card, .role-card, .org-card, .language-card');
+const revealItems = document.querySelectorAll('.reveal, .focus-card, .skill-card, .project-card, .role-card, .org-card, .language-card, .strength-grid span');
 if (prefersReducedMotion) {
   revealItems.forEach((item) => item.classList.add('is-visible'));
 } else {
