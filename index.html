@@ -3,76 +3,111 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Mahdyar Shekari - Software Engineer focused on backend systems, Android platform work, and reliable software architecture." />
+  <meta name="description" content="Mahdyar Shekari - Software Engineer focused on backend systems, Android platform work, automation, and reliable product infrastructure." />
   <title>Mahdyar Shekari | Software Engineer</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="page-shell">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__content">
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="site-noise" aria-hidden="true"></div>
+  <div class="pixel-field" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Mahdyar Shekari home"><span>&gt;_</span> Mahdyar</a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="#about">About</a>
+      <a href="#focus">Focus</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero section-shell" aria-labelledby="hero-title">
+      <div class="hero__copy reveal">
         <p class="eyebrow">Software Engineer</p>
         <h1 id="hero-title">Mahdyar Shekari</h1>
-        <p class="lead">I build reliable and maintainable systems across backend services, platform-level Android work, and desktop/application tooling.</p>
-        <div class="hero__focus" aria-label="Main focus areas">
-          <span>Backend systems</span>
-          <span>Android platform work</span>
-          <span>Practical architecture</span>
-          <span>Maintainable software</span>
+        <div class="terminal" aria-label="Terminal introduction">
+          <div class="terminal__bar"><span></span><span></span><span></span></div>
+          <p><span class="prompt">$</span> <span id="typed-line">Building practical, reliable software systems.</span><span class="caret" aria-hidden="true"></span></p>
+          <p class="terminal__static"><span class="prompt">$</span> Connecting services, users, and devices.</p>
         </div>
+        <div class="hero__actions" aria-label="Contact actions">
+          <a class="button button--primary" href="https://github.com/mahdyarshk">View GitHub</a>
+          <a class="button" href="https://www.linkedin.com/in/mahdyarshk/">LinkedIn</a>
+          <a class="button" href="mailto:mahdyar.shekari@gmail.com">Email Me</a>
+        </div>
+      </div>
+
+      <aside class="hero__visual reveal" aria-label="Profile visual">
+        <div class="workstation-card" data-parallax>
+          <img src="assets/header.jpg" alt="Pixel-art developer workstation at night" />
+          <div class="screen-glow"></div>
+        </div>
+        <div class="avatar-card" data-parallax>
+          <img class="pixel-avatar" src="assets/profile.jpg" alt="Pixel-art portrait of Mahdyar Shekari" />
+          <div>
+            <strong>Backend &middot; Platform &middot; Systems</strong>
+            <span>Reliable software for operational environments</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about" class="section-shell reveal">
+      <article class="panel panel--wide">
+        <p class="section-kicker">About</p>
+        <h2>Practical software for real workflows.</h2>
+        <p>I build reliable and maintainable systems across backend services, platform-level Android work, and desktop/application tooling.</p>
+      </article>
+    </section>
+
+    <section id="focus" class="section-shell reveal">
+      <div class="section-heading">
+        <p class="section-kicker">Focus</p>
+        <h2>Where I spend most of my engineering time.</h2>
+      </div>
+      <div class="card-grid card-grid--focus">
+        <article class="focus-card"><span>01</span><h3>Backend Systems</h3><p>APIs, services, integrations, and server-side application logic.</p></article>
+        <article class="focus-card"><span>02</span><h3>Android Platform</h3><p>AOSP-related work, system behavior, device utilities, and stack integrations.</p></article>
+        <article class="focus-card"><span>03</span><h3>Automation &amp; Tools</h3><p>Internal tools, workflow automation, practical scripts, and delivery support.</p></article>
+        <article class="focus-card"><span>04</span><h3>Product Infrastructure</h3><p>Operational software around VMS, remote-control platforms, and IoT systems.</p></article>
+        <article class="focus-card"><span>05</span><h3>Software Architecture</h3><p>Clear boundaries, maintainable code, and systems that can be extended safely.</p></article>
       </div>
     </section>
 
-    <section class="grid" aria-label="Portfolio details">
-      <article class="card card--wide">
-        <h2>About</h2>
-        <p>I work close to real product and operational needs: APIs, workflow systems, VMS and remote-control platforms, IoT integrations, automation tools, and software that connects services, users, devices, and business logic.</p>
-      </article>
+    <section id="skills" class="section-shell reveal">
+      <div class="section-heading">
+        <p class="section-kicker">Skills</p>
+        <h2>Tools I use to build and ship.</h2>
+      </div>
+      <div class="card-grid skill-grid">
+        <article class="skill-card"><h3>Languages</h3><p>Python &middot; Go &middot; Java &middot; Kotlin &middot; TypeScript &middot; JavaScript &middot; C++ &middot; SQL</p></article>
+        <article class="skill-card"><h3>Backend</h3><p>FastAPI &middot; Flask &middot; Django &middot; Node.js &middot; Express.js &middot; REST APIs</p></article>
+        <article class="skill-card"><h3>Databases</h3><p>PostgreSQL &middot; SQLite &middot; Redis &middot; MongoDB</p></article>
+        <article class="skill-card"><h3>Platforms &amp; Tools</h3><p>Android &middot; Docker &middot; Git &middot; NGINX &middot; Qt/QML &middot; Electron</p></article>
+        <article class="skill-card"><h3>Testing &amp; Build</h3><p>Pytest &middot; JUnit &middot; Gradle &middot; CMake &middot; Bazel</p></article>
+      </div>
+    </section>
 
-      <article class="card">
-        <h2>Current Focus</h2>
-        <ul>
-          <li>Backend and systems engineering</li>
-          <li>Android platform / AOSP-related work</li>
-          <li>Practical tools and automation</li>
-          <li>Product infrastructure</li>
-        </ul>
-      </article>
+    <section id="experience" class="section-shell reveal">
+      <div class="section-heading">
+        <p class="section-kicker">Experience</p>
+        <h2>Engineering roles and areas of work.</h2>
+      </div>
+      <div class="timeline">
+        <article class="role-card"><h3>Software Engineer</h3><p>Backend, VMS/HMI/IoT, tooling, and application infrastructure.</p></article>
+        <article class="role-card"><h3>Android Platform Engineer</h3><p>Android platform, AOSP/custom ROM work, and system-level integration.</p></article>
+        <article class="role-card"><h3>Android Software Engineer</h3><p>Android application development and practical product features.</p></article>
+      </div>
+    </section>
 
-      <article class="card">
-        <h2>Experience</h2>
-        <ul>
-          <li>Software Engineer at Hamta Sharif: backend/full-stack systems, VMS, remote control platforms, IoT applications, integrations, automation, and system design.</li>
-          <li>Android platform and software engineering: AOSP customization, system behavior, security features, system apps, production Android apps, and real-time/background services.</li>
-          <li>Freelance software engineering and BPM development: custom software, backend systems, workflow automation, reporting, analytics, and delivery-focused client work.</li>
-        </ul>
-      </article>
-
-      <article class="card card--wide">
-        <h2>Skills</h2>
-        <div class="skill-groups">
-          <div>
-            <h3>Languages</h3>
-            <p>Python &middot; Go &middot; Java &middot; Kotlin &middot; TypeScript &middot; JavaScript &middot; C++ &middot; SQL</p>
-          </div>
-          <div>
-            <h3>Backend</h3>
-            <p>FastAPI &middot; Flask &middot; Django &middot; Node.js &middot; Express.js &middot; REST APIs</p>
-          </div>
-          <div>
-            <h3>Databases</h3>
-            <p>PostgreSQL &middot; SQLite &middot; Redis &middot; MongoDB</p>
-          </div>
-          <div>
-            <h3>Tools / Platforms</h3>
-            <p>Android &middot; Docker &middot; Git &middot; NGINX &middot; Qt/QML &middot; Electron</p>
-          </div>
-        </div>
-      </article>
-
-      <article class="card card--contact">
-        <h2>Contact</h2>
-        <div class="links" aria-label="Contact links">
+    <section id="contact" class="section-shell reveal">
+      <article class="contact-panel">
+        <p class="section-kicker">Contact</p>
+        <h2>Have an idea? Let&rsquo;s ship it.</h2>
+        <div class="contact-links" aria-label="Contact links">
           <a href="https://github.com/mahdyarshk">GitHub</a>
           <a href="https://www.linkedin.com/in/mahdyarshk/">LinkedIn</a>
           <a href="mailto:mahdyar.shekari@gmail.com">Email</a>
@@ -81,5 +116,7 @@
       </article>
     </section>
   </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
