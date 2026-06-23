@@ -33,7 +33,6 @@
   <header class="topbar">
     <a class="brand" href="#home" aria-label="Mahdyar Shekari home"><svg class="icon"><use href="#icon-terminal"></use></svg><span>Mahdyar</span></a>
     <nav class="nav" aria-label="Primary navigation">
-      <a href="#about">About</a>
       <a href="#focus">Focus</a>
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
@@ -57,9 +56,9 @@
       </div>
 
       <aside class="hero__visual reveal" aria-label="Profile visual">
-        <div class="workstation-card" data-parallax>
-          <img src="assets/header.jpg" alt="Pixel-art developer workstation at night" />
-          <div class="screen-glow"></div>
+        <div class="terminal terminal--visual" data-parallax aria-label="Terminal animation">
+          <div class="terminal__bar"><span></span><span></span><span></span></div>
+          <div id="terminal-output" class="terminal__output" aria-live="polite"></div>
         </div>
         <div class="avatar-card" data-parallax>
           <img class="pixel-avatar" src="assets/profile.jpg" alt="Pixel-art portrait of Mahdyar Shekari" />
@@ -68,19 +67,7 @@
             <span>Reliable software for operational environments</span>
           </div>
         </div>
-        <div class="terminal terminal--visual" aria-label="Terminal animation">
-          <div class="terminal__bar"><span></span><span></span><span></span></div>
-          <div id="terminal-output" class="terminal__output" aria-live="polite"></div>
-        </div>
       </aside>
-    </section>
-
-    <section id="about" class="section-shell reveal">
-      <article class="panel panel--wide">
-        <p class="section-kicker">About</p>
-        <h2>Practical engineering for real products.</h2>
-        <p>I work across backend services, Android platform layers, and desktop/application tooling. My focus is building software that is understandable, testable, and dependable in real-world environments.</p>
-      </article>
     </section>
 
     <section id="focus" class="section-shell reveal">
