@@ -25,3 +25,12 @@ From the repository root, run `npx --yes serve .` (or any static HTTP server) an
 ## Quality checks
 
 Run `npm install` once, then `npm run check` to check HTML semantics, localized metadata, links, fonts, and accidental exposure of unpublished project details. `npm run build` makes a local static build in `dist/`. Check both routes in light, dark, and system themes at wide and narrow viewport widths; exercise terminal commands, history, completion, keyboard focus, and directionality. CI runs both checks on branch pushes, pull requests, and a manual dispatch. The workflow uploads the `dist` artifact for review; it does not deploy it.
+
+## Publication checklist
+
+- [ ] Confirm the résumé’s phone/contact details are approved for public download and read the PDF to verify certificate and credential claims.
+- [ ] Review the built site in English and Persian, light and dark themes, at desktop, tablet, and mobile widths; capture and inspect screenshots.
+- [ ] Verify keyboard-only flows, reduced motion, terminal commands/history/autocomplete, and external links.
+- [ ] Approve the project-release state and public use of supplied portrait, fonts, and other assets.
+- [ ] Configure Pages deployment only after the above checks are complete; the current workflow is intentionally build-only.
+- [ ] Review and merge the pull request only after publication approval.
