@@ -32,8 +32,7 @@ const enUrl = new URL('/', Astro.site);
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'Person',
-      name: 'Mahdyar Shekari',
-      alternateName: 'مهدیار شکاری',
+      name: locale === 'fa' ? 'مهدیار شکاری' : 'Mahdyar Shekari',
       jobTitle: 'Software Engineer | Backend & Platform',
       url: 'https://mahdyarshk.github.io/',
       email: 'mahdyarshk@gmail.com',

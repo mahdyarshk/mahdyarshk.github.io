@@ -23,15 +23,14 @@ Use the local URL printed by Astro. `npm run check` runs Astro and TypeScript di
 
 ## Release controls
 
-The résumé is withheld from `public/` and from generated output because it contains an unapproved phone number. The workflow fails its privacy check if a PDF or a mobile phone pattern appears in `dist/`. The source repository was made public after the initial PR commit already added the résumé; that historical commit remains reachable. Git history has not been rewritten. Treat public removal of that historical blob as unresolved until the repository owner decides how to handle the already-public exposure.
+The repository owner explicitly approved public distribution of the supplied original résumé, including its phone number. The byte-identical PDF is copied to `public/Mahdyar_Shekari_Resume.pdf` and served unchanged. Only this specifically approved PDF is allowed in the built output. The earlier résumé commit remains in history; no Git history has been rewritten.
 
-The Pages workflow builds and validates pushes to `main` and pull requests. Its deployment job runs only when `SITE_PUBLICATION_APPROVED=true` is set as a repository Actions variable and the GitHub Pages source is configured to GitHub Actions. Keep that variable unset until the owner has reviewed the public asset set and resolved the historical résumé exposure. Then every successful `main` build deploys automatically. The deployment job and Pages source are currently gated/disabled.
+The Pages workflow builds and validates pushes to `main` and pull requests. Its deployment job runs when `SITE_PUBLICATION_APPROVED=true` is set as a repository Actions variable and the GitHub Pages source is configured to GitHub Actions. Every successful `main` build then deploys automatically.
 
-Before enabling public deployment:
+Release review checklist:
 
-- [ ] Resolve the already-public résumé commit without force-rewriting history; confirm no public refs expose the PDF.
-- [ ] Obtain explicit approval before adding the résumé or phone number to the public site.
+- [x] Owner approved publication of the original résumé, including its phone number.
 - [ ] Review the supplied portrait and fonts, and verify all asset licenses.
 - [ ] Inspect English/Persian routes in light/dark themes on desktop/tablet/mobile, including terminal and mobile navigation.
 - [ ] Review generated sitemap and page metadata; keep project case studies unpublished until release is explicitly approved.
-- [ ] Configure Pages source to GitHub Actions and set `SITE_PUBLICATION_APPROVED=true` only after release review.
+- [x] Enable Pages with GitHub Actions and set `SITE_PUBLICATION_APPROVED=true`.

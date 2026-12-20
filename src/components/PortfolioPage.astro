@@ -16,7 +16,7 @@ const focusIcons = [Server, Layers, Code, Workflow];
         <p class="hero-kicker"><span class="hero-kicker-mark" aria-hidden="true"><i></i><i></i><i></i></span>{copy.hero.eyebrow}</p>
         <div class="hero-name-line">
           <div class="portrait-clip"><img class="portrait" src="/assets/portrait.jpg" width="64" height="64" alt={rtl ? 'تصویر مهدیار شکاری' : 'Mahdyar Shekari'} fetchpriority="high" /></div>
-          <div><h1 id="hero-title">{copy.hero.name}</h1><p class="hero-ascii-name" lang={rtl ? 'en' : 'fa'} dir={rtl ? 'ltr' : 'rtl'}>{copy.hero.persianName}</p></div>
+          <div><h1 id="hero-title">{copy.hero.name}</h1></div>
         </div>
         <p class="hero-lead">{copy.hero.lead}</p>
         <div class="hero-credentials" aria-label={rtl ? 'اطلاعات حرفه‌ای' : 'Professional details'}>
@@ -24,7 +24,7 @@ const focusIcons = [Server, Layers, Code, Workflow];
           <span><i class="credential-marker marker-years" aria-hidden="true"></i>{copy.hero.years}</span>
           <span><i class="credential-marker marker-level" aria-hidden="true"></i>{copy.hero.level}</span>
         </div>
-        <div class="hero-actions"><a class="button button-primary" href="mailto:mahdyarshk@gmail.com"><Mail size={15} aria-hidden="true" />{copy.hero.actions}<ArrowUpRight size={14} aria-hidden="true" /></a><p class="resume-gate"><Download size={14} aria-hidden="true" />{copy.hero.resumeUnavailable}</p></div>
+        <div class="hero-actions"><a class="button button-primary" href="mailto:mahdyarshk@gmail.com"><Mail size={15} aria-hidden="true" />{copy.hero.actions}<ArrowUpRight size={14} aria-hidden="true" /></a><a class="button button-secondary" href="/Mahdyar_Shekari_Resume.pdf" download><Download size={14} aria-hidden="true" />{copy.hero.resumeLabel}</a></div>
       </div>
       <InteractiveTerminal locale={locale} labels={{ title: copy.hero.terminal, status: copy.hero.terminalStatus }} />
       <div class="hero-bottomline"><span>MS—<b>01</b></span><span>{copy.hero.index}</span><span>BACKEND / PLATFORM</span></div>

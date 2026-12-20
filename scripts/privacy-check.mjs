@@ -15,14 +15,15 @@ async function walk(directory) {
 }
 await walk(root);
 const failures = [];
-const publicPhone = /(?:\+?98[\s-]*)?0?9\d{2}[\s-]?\d{3}[\s-]?\d{4}/;
 for (const path of files) {
   const name = path.slice(root.length).replaceAll('\\', '/');
-  if (/\.pdf$/i.test(name)) failures.push(`PDF in public output: ${name}`);
+  if (/\.pdf$/i.test(name)) {
+    if (name !== '/Mahdyar_Shekari_Resume.pdf') failures.push(`Unapproved PDF in public output: ${name}`);
+    continue;
+  }
   if (!/\.(?:html|js|css|xml|txt|json)$/i.test(name)) continue;
   const content = await readFile(path, 'utf8');
   if (/routesift/i.test(content)) failures.push(`Unpublished project name in output: ${name}`);
-  if (publicPhone.test(content)) failures.push(`Phone number pattern in public output: ${name}`);
 }
 for (const route of ['index.html', 'fa/index.html']) {
   const path = join(root, route);
@@ -45,4 +46,4 @@ else {
 if (failures.length) {
   console.error(failures.map((failure) => `FAIL: ${failure}`).join('\n'));
   process.exitCode = 1;
-} else console.log(`Privacy and route checks passed (${files.length} public files; no PDF, personal phone, or unpublished project content).`);
+} else console.log(`Privacy and route checks passed (${files.length} public files; approved résumé present, no unpublished project content).`);
