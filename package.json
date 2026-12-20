@@ -1,10 +1,22 @@
 {
   "name": "mahdyarshk-portfolio",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node scripts/check.mjs",
-    "build": "node scripts/build.mjs"
+    "dev": "astro dev --host 127.0.0.1",
+    "check": "astro check",
+    "build": "astro build && node scripts/privacy-check.mjs",
+    "preview": "astro preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/sitemap": "^3.7.8",
+    "@lucide/astro": "^1.94.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
   }
 }

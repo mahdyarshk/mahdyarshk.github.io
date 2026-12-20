@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import { portfolio, type Locale } from '../data/portfolio';
+
+const { locale, canonicalPath } = Astro.props as { locale: Locale; canonicalPath: string };
+const copy = portfolio[locale];
+const url = new URL(canonicalPath, Astro.site);
+const faUrl = new URL('/fa/', Astro.site);
+const enUrl = new URL('/', Astro.site);
+---
+<!doctype html>
+<html lang={locale} dir={locale === 'fa' ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10151b" />
+    <meta name="description" content={copy.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={copy.title} />
+    <meta property="og:description" content={copy.description} />
+    <meta property="og:url" content={url.href} />
+    <meta property="og:locale" content={locale === 'fa' ? 'fa_IR' : 'en_US'} />
+    <meta property="og:locale:alternate" content={locale === 'fa' ? 'en_US' : 'fa_IR'} />
+    <link rel="canonical" href={url.href} />
+    <link rel="alternate" hreflang="en" href={enUrl.href} />
+    <link rel="alternate" hreflang="fa" href={faUrl.href} />
+    <link rel="alternate" hreflang="x-default" href={enUrl.href} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230a66c2'/%3E%3Cpath d='m14 13 8 7-8 7m10 0h7' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <title>{copy.title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Mahdyar Shekari',
+      alternateName: 'مهدیار شکاری',
+      jobTitle: 'Software Engineer | Backend & Platform',
+      url: 'https://mahdyarshk.github.io/',
+      email: 'mahdyarshk@gmail.com',
+      address: { '@type': 'PostalAddress', addressLocality: 'Tehran', addressCountry: 'IR' },
+      sameAs: ['https://github.com/mahdyarshk', 'https://www.linkedin.com/in/mahdyarshk'],
+    })} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{locale === 'fa' ? 'رفتن به محتوای اصلی' : 'Skip to content'}</a>
+    <SiteHeader locale={locale} />
+    <slot />
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

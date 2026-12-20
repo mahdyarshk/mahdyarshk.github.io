@@ -1,0 +1,80 @@
+---
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, Code, Download, Layers, Mail, Server, Workflow } from '@lucide/astro';
+import InteractiveTerminal from './InteractiveTerminal.astro';
+import { portfolio, type Locale } from '../data/portfolio';
+const { locale } = Astro.props as { locale: Locale };
+const copy = portfolio[locale];
+const rtl = locale === 'fa';
+const LinkArrow = rtl ? ArrowLeft : ArrowRight;
+const groups = [copy.skills.primary, copy.skills.additional, copy.skills.developing];
+const focusIcons = [Server, Layers, Code, Workflow];
+---
+<main id="main" class:list={['portfolio-main', { 'is-rtl': rtl }]}>
+  <section class="hero-section page-wrap" id="home" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker"><span class="hero-kicker-mark" aria-hidden="true"><i></i><i></i><i></i></span>{copy.hero.eyebrow}</p>
+        <div class="hero-name-line">
+          <div class="portrait-clip"><img class="portrait" src="/assets/portrait.jpg" width="64" height="64" alt={rtl ? 'تصویر مهدیار شکاری' : 'Mahdyar Shekari'} fetchpriority="high" /></div>
+          <div><h1 id="hero-title">{copy.hero.name}</h1><p class="hero-ascii-name" lang={rtl ? 'en' : 'fa'} dir={rtl ? 'ltr' : 'rtl'}>{copy.hero.persianName}</p></div>
+        </div>
+        <p class="hero-lead">{copy.hero.lead}</p>
+        <div class="hero-credentials" aria-label={rtl ? 'اطلاعات حرفه‌ای' : 'Professional details'}>
+          <span><i class="credential-marker marker-place" aria-hidden="true"></i>{copy.hero.place}</span>
+          <span><i class="credential-marker marker-years" aria-hidden="true"></i>{copy.hero.years}</span>
+          <span><i class="credential-marker marker-level" aria-hidden="true"></i>{copy.hero.level}</span>
+        </div>
+        <div class="hero-actions"><a class="button button-primary" href="mailto:mahdyarshk@gmail.com"><Mail size={15} aria-hidden="true" />{copy.hero.actions}<ArrowUpRight size={14} aria-hidden="true" /></a><p class="resume-gate"><Download size={14} aria-hidden="true" />{copy.hero.resumeUnavailable}</p></div>
+      </div>
+      <InteractiveTerminal locale={locale} labels={{ title: copy.hero.terminal, status: copy.hero.terminalStatus }} />
+      <div class="hero-bottomline"><span>MS—<b>01</b></span><span>{copy.hero.index}</span><span>BACKEND / PLATFORM</span></div>
+    </div>
+    <a class="scroll-cue" href="#about" aria-label={rtl ? 'رفتن به معرفی' : 'Scroll to profile'}><span>SCROLL TO EXPLORE</span><ArrowDown size={14} aria-hidden="true" /></a>
+  </section>
+
+  <section class="content-section page-wrap" id="about">
+    <div class="section-heading"><p class="section-label">{copy.about.label}</p><h2>{copy.about.title}</h2></div>
+    <div class="about-layout"><p class="about-lead">{copy.about.lead}</p><div class="about-copy">{copy.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div><span class="about-watermark" aria-hidden="true">SYSTEMS<br />THINKING</span></div>
+  </section>
+
+  <section class="content-section page-wrap" id="focus">
+    <div class="section-heading"><p class="section-label">{copy.focus.label}</p><h2>{copy.focus.title}</h2></div>
+    <div class="focus-grid">{copy.focus.items.map((item, index) => { const Icon = focusIcons[index]; return <article class="focus-card"><div class="focus-card-top"><Icon size={18} aria-hidden="true" /><span>{item.code}</span></div><h3>{item.title}</h3><p>{item.body}</p><span class="focus-card-edge" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span></article>; })}</div>
+  </section>
+
+  <section class="content-section page-wrap" id="experience">
+    <div class="section-heading"><p class="section-label">{copy.experience.label}</p><h2>{copy.experience.title}</h2><p class="dates-note">{copy.experience.datesNote}</p></div>
+    <div class="experience-list">
+      {copy.experience.positions.map((position, positionIndex) => <article class="position-row">
+        <div class="position-meta"><span class="position-index">0{positionIndex + 1}</span><span class="position-dates"><time>{position.start}</time> — <time>{position.end}</time></span><span>{position.location}</span><span>{position.type}</span></div>
+        <div class="position-body"><header class="position-heading"><h3 lang={/^[\x00-\x7F]+$/.test(position.company) ? 'en' : undefined} dir={/^[\x00-\x7F]+$/.test(position.company) ? 'ltr' : undefined}>{position.company}</h3><span lang={rtl ? 'en' : undefined} dir={rtl ? 'ltr' : undefined}>{position.roles.length > 1 ? (rtl ? '۳ نقش' : `${position.roles.length} roles`) : position.roles[0].title}</span></header>
+          {position.roles.map((role) => <div class="role-block"><div class="role-heading"><h4 lang={/^[\x00-\x7F]+$/.test(role.title) ? 'en' : undefined} dir={/^[\x00-\x7F]+$/.test(role.title) ? 'ltr' : undefined}>{role.title}</h4><span><time>{role.start}</time> — <time>{role.end}</time></span></div><p>{role.summary}</p><div class="tag-list">{role.tags.map((tag) => <span lang={/^[\x00-\x7F]+$/.test(tag) ? 'en' : undefined} dir={/^[\x00-\x7F]+$/.test(tag) ? 'ltr' : undefined}>{tag}</span>)}</div></div>)}
+        </div>
+      </article>)}
+    </div>
+  </section>
+
+  <section class="content-section page-wrap" id="projects">
+    <div class="section-heading"><p class="section-label">{copy.projects.label}</p><h2>{copy.projects.title}</h2></div>
+    <article class="project-callout"><div class="project-index"><span>PROJECT</span><b>0—0</b><span>PRIVATE BY DEFAULT</span></div><div class="project-main"><div class="project-title-line"><h3>{copy.projects.heading}</h3><span class="release-pill"><i></i>{copy.projects.state}</span></div><p>{copy.projects.body}</p><span class="project-note"><Check size={14} aria-hidden="true" />{copy.projects.note}</span></div><span class="project-cross" aria-hidden="true">×</span></article>
+  </section>
+
+  <section class="content-section page-wrap" id="skills">
+    <div class="section-heading"><p class="section-label">{copy.skills.label}</p><h2>{copy.skills.title}</h2></div>
+    <div class="skill-groups">{groups.map((group, index) => <article class:list={['skill-group', `skill-group-${index + 1}`]}><div class="skill-group-heading"><span>0{index + 1}</span><h3>{group.label}</h3></div><div class="skill-items">{group.items.map((item) => <span lang={/^[\x00-\x7F]+$/.test(item) ? 'en' : undefined} dir={/^[\x00-\x7F]+$/.test(item) ? 'ltr' : undefined}>{item}</span>)}</div></article>)}</div>
+    <p class="skills-note">{copy.skills.note}</p>
+  </section>
+
+  <section class="content-section page-wrap" id="philosophy">
+    <div class="section-heading"><p class="section-label">{copy.philosophy.label}</p><h2>{copy.philosophy.title}</h2></div>
+    <div class="principles-grid">{copy.philosophy.items.map((item, index) => <p><span>0{index + 1}</span>{item}</p>)}</div>
+  </section>
+
+  <section class="content-section page-wrap" id="education">
+    <div class="section-heading"><p class="section-label">{copy.education.label}</p><h2>{copy.education.title}</h2></div>
+    <div class="education-grid"><article class="education-record"><span class="education-label">{copy.education.languages === 'Languages' ? 'EDUCATION' : 'تحصیلات'}</span><h3>{copy.education.degree}</h3><p>{copy.education.specialization}</p><p>{copy.education.institution}</p><span class="education-year">{copy.education.year}<small>{copy.education.yearNote}</small></span></article><article class="language-record"><span class="education-label">{copy.education.languages}</span><div class="language-line"><span>{rtl ? 'فارسی' : 'Persian'}</span><span>{rtl ? 'زبان مادری' : 'Native'}</span></div><div class="language-line"><span>{copy.education.english}</span><span>{copy.education.englishLevel}</span></div></article></div>
+  </section>
+
+  <section class="contact-band" id="contact"><div class="page-wrap contact-layout"><div><p class="section-label">{copy.contact.label}</p><h2>{copy.contact.title}</h2><p class="contact-body">{copy.contact.body}</p></div><div class="contact-links"><a href="mailto:mahdyarshk@gmail.com"><span>{copy.contact.email}</span><span dir="ltr">mahdyarshk@gmail.com <ArrowUpRight size={14} aria-hidden="true" /></span></a><a href="https://github.com/mahdyarshk" rel="me"><span>{copy.contact.github}</span><span dir="ltr">github.com/mahdyarshk <ArrowUpRight size={14} aria-hidden="true" /></span></a><a href="https://www.linkedin.com/in/mahdyarshk" rel="me"><span>{copy.contact.linkedin}</span><span dir="ltr">linkedin.com/in/mahdyarshk <ArrowUpRight size={14} aria-hidden="true" /></span></a></div></div></section>
+</main>
+<footer class="site-footer page-wrap"><a class="footer-name" href={rtl ? '/fa/' : '/'}>{copy.footer.name}</a><span>{copy.footer.title}</span><a class="footer-top" href="#home">{copy.footer.top}<LinkArrow size={14} aria-hidden="true" /></a></footer>

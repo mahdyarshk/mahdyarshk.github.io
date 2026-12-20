@@ -1,0 +1,24 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import ProjectLayout from '../layouts/ProjectLayout.astro';
+import type { Locale } from '../data/portfolio';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('projects', ({ data }) => data.published);
+  return entries.filter((entry) => entries.some((other) => other.data.translationKey === entry.data.translationKey && other.data.slug === entry.data.slug && other.data.locale !== entry.data.locale && other.data.published)).map((entry) => {
+    const counterpart = entries.find((other) => other.data.translationKey === entry.data.translationKey && other.data.slug === entry.data.slug && other.data.locale !== entry.data.locale && other.data.published);
+    const prefix = entry.data.locale === 'fa' ? 'fa/projects' : 'projects';
+    return { params: { path: `${prefix}/${entry.data.slug}` }, props: { entry, locale: entry.data.locale, counterpartSlug: counterpart?.data.slug } };
+  });
+}
+
+const { entry, locale, counterpartSlug } = Astro.props as { entry: CollectionEntry<'projects'>; locale: Locale; counterpartSlug: string };
+const basePath = locale === 'fa' ? '/fa/projects' : '/projects';
+const { Content } = await render(entry);
+---
+<ProjectLayout locale={locale} canonicalPath={`${basePath}/${entry.data.slug}/`}>
+  <a class="project-back" href={locale === 'fa' ? '/fa/' : '/'}>{locale === 'fa' ? '← بازگشت به نمایه' : '← Back to portfolio'}</a>
+  <header class="case-study-header"><p class="section-label">{locale === 'fa' ? 'مطالعهٔ موردی پروژه' : 'PROJECT CASE STUDY'}</p><h1>{entry.data.title}</h1><p>{entry.data.description}</p></header>
+  <article class="case-study-content"><Content /></article>
+  <nav class="case-study-locale" aria-label={locale === 'fa' ? 'زبان مطالعهٔ موردی' : 'Case study language'}><a href={`${locale === 'fa' ? '/projects' : '/fa/projects'}/${counterpartSlug}/`} lang={locale === 'fa' ? 'en' : 'fa'}>{locale === 'fa' ? 'English' : 'فارسی'}</a></nav>
+</ProjectLayout>

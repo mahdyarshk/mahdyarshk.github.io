@@ -1,0 +1,31 @@
+---
+import { ArrowUpRight, Menu, Sun, X } from '@lucide/astro';
+import { portfolio, type Locale } from '../data/portfolio';
+const { locale } = Astro.props as { locale: Locale };
+const copy = portfolio[locale];
+const links = [
+  ['about', copy.nav.about], ['focus', copy.nav.focus], ['experience', copy.nav.experience],
+  ['projects', copy.nav.projects], ['skills', copy.nav.skills], ['education', copy.nav.education], ['contact', copy.nav.contact],
+];
+---
+<header class="topbar" data-site-header>
+  <a class="brand" href={locale === 'fa' ? '/fa/' : '/'} aria-label={locale === 'fa' ? 'صفحهٔ اصلی مهدیار شکاری' : 'Mahdyar Shekari home'}>
+    <span class="brand-mark" aria-hidden="true">m<span>.</span></span>
+    <span class="brand-text"><span>Mahdyar</span> <b>Shekari</b></span>
+  </a>
+  <nav class="desktop-nav" aria-label={locale === 'fa' ? 'پیمایش اصلی' : 'Primary navigation'}>
+    {links.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+  </nav>
+  <div class="toolbar">
+    <a class="language-link" href={locale === 'fa' ? '/' : '/fa/'} hreflang={locale === 'fa' ? 'en' : 'fa'} lang={locale === 'fa' ? 'en' : 'fa'} aria-label={locale === 'fa' ? 'English' : 'فارسی'}>{locale === 'fa' ? 'EN' : 'فا'}</a>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label={locale === 'fa' ? 'تغییر پوستهٔ رنگی' : 'Change color theme'} title={locale === 'fa' ? 'تغییر پوستهٔ رنگی' : 'Change color theme'}>
+      <Sun size={16} aria-hidden="true" /> <span data-theme-label>{locale === 'fa' ? 'خودکار' : 'System'}</span>
+    </button>
+    <button class="menu-toggle" type="button" data-menu-toggle aria-controls="mobile-menu" aria-expanded="false" aria-label={locale === 'fa' ? 'بازکردن پیمایش' : 'Open navigation'}>
+      <Menu size={19} data-menu-open aria-hidden="true" /><X size={19} data-menu-close aria-hidden="true" />
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobile-menu" data-mobile-menu hidden aria-label={locale === 'fa' ? 'پیمایش همراه' : 'Mobile navigation'}>
+    {links.map(([id, label], index) => <a href={`#${id}`}><span class="mobile-nav-number">0{index + 1}</span><span>{label}</span><ArrowUpRight size={16} aria-hidden="true" /></a>)}
+  </nav>
+</header>

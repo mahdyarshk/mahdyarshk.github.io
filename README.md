@@ -1,36 +1,37 @@
 # Mahdyar Shekari — Portfolio
 
-Static, bilingual portfolio at [mahdyarshk.github.io](https://mahdyarshk.github.io/). English is `/`; the fully translated Persian RTL version is `/fa/`. The project intentionally uses HTML, CSS, and vanilla JavaScript: no build step, framework, tracking, or runtime service is needed. The public project list stays empty until a project is explicitly approved for release.
+Astro static portfolio for `https://mahdyarshk.github.io/`, with English at `/` and Persian RTL at `/fa/`. It uses TypeScript, Tailwind CSS 4 through the Vite plugin, shared Astro components, Lucide Astro icons, MDX, and generated sitemaps. There is no client framework, analytics, tracking, or external runtime dependency.
 
-## Preview locally
+## Local development
 
-From the repository root, run `npx --yes serve .` (or any static HTTP server) and open its local URL. A static server is needed because the site uses root-relative paths. `index.html` is the English homepage; `fa/index.html` is the Persian homepage. The theme button cycles Light → Dark → System and stores the choice in local storage. Language links go directly to the equivalent homepage and preserve the theme. The English terminal keeps its history in session storage.
+Requires Node.js 22.12 or later and npm.
 
-## Content maintenance
+```sh
+npm ci
+npm run dev
+```
 
-- Edit `index.html` and `fa/index.html` together. Keep work dates and experience descriptions consistent; English dates are Gregorian, Persian dates are shown in the Persian calendar.
-- Keep project content unpublished by default. A future project should have both localized case-study pages and metadata. Before release, check the project status in source control and build artifacts; do not check private case-study source or assets into the public branch before publication approval.
-- The terminal is informational only. Commands are mapped in `script.js`; outputs use `textContent`. Do not add evaluation, shell execution, or remote services.
-- The English approved résumé is kept verbatim at `assets/Mahdyar_Shekari_Resume.pdf`. Confirm its contact details are approved for public download before enabling its public link.
-- The provided image is used as a 72px circular portrait. Company artwork from the prior website was removed to give the page a consistent, restrained visual language.
+Use the local URL printed by Astro. `npm run check` runs Astro and TypeScript diagnostics plus static privacy, language route, and sitemap checks. `npm run build` makes a production site in `dist/`; `npm run preview` serves that exact build locally.
 
-## Fonts and assets
+## Architecture and content
 
-`assets/fonts/` holds locally hosted, variable WOFF2 subsets of DM Sans, Vazirmatn, and JetBrains Mono. See `assets/fonts/OFL.txt` for license and source links. `assets/portrait.jpg` and the résumé PDF were supplied for this project. The unchanged original employer logo assets are retained in the repository but are no longer referenced by the site.
+- `src/data/portfolio.ts` holds the typed English and Persian copy and résumé-derived experience/education data. Use this file when editing translations; the two pages share one component tree.
+- `src/components/` contains the responsive site header, accessible navigation, interactive terminal, and shared portfolio renderer. `src/layouts/` provides common metadata and case-study shells.
+- `src/content.config.ts` defines the MDX project collection. Each project needs matching English/Persian entries with the same `translationKey`, `slug`, and `published: true`. Build routes are generated only for a published pair; drafts are excluded from generated HTML and the sitemap. Do not commit confidential project details even in an unpublished source file.
+- `src/styles/global.css` contains the custom visual system plus Tailwind CSS 4 utilities. Fonts are self-hosted under `public/assets/fonts/` with their OFL licenses. The supplied portrait is in `public/assets/portrait.jpg`.
+- The terminal is an English-only command registry in `src/scripts/site.ts`. Command responses render with `textContent`; input is never evaluated or sent to a service. Session history uses `sessionStorage`.
 
-## Deployment and publication gate
+## Release controls
 
-`.github/workflows/pages.yml` builds and uploads a Pages artifact on pushes and pull requests but has no Pages deployment job and no deploy token. It cannot publish a website. Configure GitHub Pages with **Deploy from a branch: Disabled / GitHub Actions only after explicit approval**; do not add a deployment job until publication is approved. A workflow dispatch builds a preview artifact only. The site source, including the résumé, is public once merged into this public GitHub Pages repository; do not merge until the résumé PDF and all content/assets are approved for public availability.
+The résumé is withheld from `public/` and from generated output because it contains an unapproved phone number. The workflow fails its privacy check if a PDF or a mobile phone pattern appears in `dist/`. The source repository was made public after the initial PR commit already added the résumé; that historical commit remains reachable. Git history has not been rewritten. Treat public removal of that historical blob as unresolved until the repository owner decides how to handle the already-public exposure.
 
-## Quality checks
+The Pages workflow builds and validates pushes to `main` and pull requests. Its deployment job runs only when `SITE_PUBLICATION_APPROVED=true` is set as a repository Actions variable and the GitHub Pages source is configured to GitHub Actions. Keep that variable unset until the owner has reviewed the public asset set and resolved the historical résumé exposure. Then every successful `main` build deploys automatically. The deployment job and Pages source are currently gated/disabled.
 
-Run `npm install` once, then `npm run check` to check HTML semantics, localized metadata, links, fonts, and accidental exposure of unpublished project details. `npm run build` makes a local static build in `dist/`. Check both routes in light, dark, and system themes at wide and narrow viewport widths; exercise terminal commands, history, completion, keyboard focus, and directionality. CI runs both checks on branch pushes, pull requests, and a manual dispatch. The workflow uploads the `dist` artifact for review; it does not deploy it.
+Before enabling public deployment:
 
-## Publication checklist
-
-- [ ] Confirm the résumé’s phone/contact details are approved for public download and read the PDF to verify certificate and credential claims.
-- [ ] Review the built site in English and Persian, light and dark themes, at desktop, tablet, and mobile widths; capture and inspect screenshots.
-- [ ] Verify keyboard-only flows, reduced motion, terminal commands/history/autocomplete, and external links.
-- [ ] Approve the project-release state and public use of supplied portrait, fonts, and other assets.
-- [ ] Configure Pages deployment only after the above checks are complete; the current workflow is intentionally build-only.
-- [ ] Review and merge the pull request only after publication approval.
+- [ ] Resolve the already-public résumé commit without force-rewriting history; confirm no public refs expose the PDF.
+- [ ] Obtain explicit approval before adding the résumé or phone number to the public site.
+- [ ] Review the supplied portrait and fonts, and verify all asset licenses.
+- [ ] Inspect English/Persian routes in light/dark themes on desktop/tablet/mobile, including terminal and mobile navigation.
+- [ ] Review generated sitemap and page metadata; keep project case studies unpublished until release is explicitly approved.
+- [ ] Configure Pages source to GitHub Actions and set `SITE_PUBLICATION_APPROVED=true` only after release review.

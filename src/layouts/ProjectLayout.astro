@@ -1,0 +1,6 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import type { Locale } from '../data/portfolio';
+const { locale, canonicalPath } = Astro.props as { locale: Locale; canonicalPath: string };
+---
+<SiteLayout locale={locale} canonicalPath={canonicalPath}><main id="main" class="project-document page-wrap"><slot /></main></SiteLayout>

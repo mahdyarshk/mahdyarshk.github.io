@@ -1,0 +1,40 @@
+---
+import { ArrowUpRight, Terminal } from '@lucide/astro';
+const { labels } = Astro.props as { labels: { title: string; status: string } };
+---
+<section class="terminal-panel" lang="en" dir="ltr" aria-label="Interactive English-only terminal">
+  <div class="terminal-topbar">
+    <div class="terminal-brand"><span class="terminal-icon"><Terminal size={15} aria-hidden="true" /></span><span>{labels.title}</span></div>
+    <span class="terminal-session"><i aria-hidden="true"></i>{labels.status}</span>
+  </div>
+  <div class="terminal-workspace">
+    <aside class="terminal-side" aria-hidden="true">
+      <span class="terminal-side-label">WORKSPACE</span>
+      <span class="terminal-tree is-active"><i></i> profile</span>
+      <span class="terminal-tree"><i></i> systems</span>
+      <span class="terminal-tree"><i></i> notes</span>
+      <span class="terminal-side-spacer"></span>
+      <span class="terminal-side-label">STATUS</span>
+      <span class="terminal-ready"><i></i> online</span>
+    </aside>
+    <div class="terminal-main">
+      <div class="terminal-tabs" aria-hidden="true"><span class="terminal-tab"><i>&gt;_</i> about.txt</span><span class="terminal-tab-muted">skills.log</span><span class="terminal-tab-number">01</span></div>
+      <div class="terminal-output" id="terminal-output" role="log" aria-live="polite" aria-relevant="additions text">
+        <p class="terminal-boot"><span>BOOT</span> Portfolio workspace <b>v1.0</b> <span class="terminal-boot-ready">ready</span></p>
+        <p class="terminal-hint">Type <kbd>help</kbd> to explore. Press <kbd>Tab</kbd> for completion.</p>
+        <p class="terminal-initial-command"><span class="terminal-prompt">mahdyar@portfolio <b>~</b> $</span> <span>whoami</span></p>
+        <p class="terminal-initial-result">Software Engineer · Backend &amp; Platform<br />Tehran, Iran · 6+ years in software engineering</p>
+        <p class="terminal-initial-command"><span class="terminal-prompt">mahdyar@portfolio <b>~</b> $</span> <span>skills</span></p>
+        <p class="terminal-initial-result">Kotlin · Python · PHP · Java · TypeScript · Linux · Android / AOSP</p>
+      </div>
+      <form class="terminal-form" id="terminal-form" autocomplete="off">
+        <label for="terminal-input" class="terminal-prompt">mahdyar@portfolio <b>~</b> $</label>
+        <input id="terminal-input" name="command" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="English terminal command" />
+        <span class="terminal-caret" aria-hidden="true"></span>
+        <span class="sr-only" id="terminal-status" aria-live="polite"></span>
+        <button class="terminal-submit" type="submit" aria-label="Run terminal command"><ArrowUpRight size={16} aria-hidden="true" /></button>
+      </form>
+      <div class="terminal-footer"><span><i></i> LOCAL ONLY</span><span><kbd>↑</kbd><kbd>↓</kbd> history <kbd>↹</kbd> complete</span><span>UTF—8</span></div>
+    </div>
+  </div>
+</section>
