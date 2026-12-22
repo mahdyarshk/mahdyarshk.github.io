@@ -1,0 +1,18 @@
+---
+import {projects} from '../data/portfolio'
+import Diagram from './Diagram.astro'
+---
+<section id="work"><h2>Projects</h2>
+<p class="summary">Explore selected work across backend systems, platform engineering, and device integration.</p>
+<div class="explore">
+<div role="tablist" aria-label="Projects">
+{projects.map((p,i)=><button id={'t'+i} role="tab" aria-selected={i===0?'true':'false'} aria-controls={'p'+i} tabindex={i?-1:0}>{p.title}</button>)}
+</div>
+<div class="stage">
+{projects.map((p,i)=><div role="tabpanel" aria-labelledby={'t'+i} id={'p'+i} tabindex="0" aria-hidden={i?'true':'false'} inert={i>0}>
+<h3>{p.title}</h3><p>{p.Card}</p><Diagram project={p}/>
+<div class="stack">{p['Technology stack'].replaceAll(', ',' · ')}<br/><a class="study" href={'/projects/'+p.slug+'/'}>View Case Study ↗</a></div>
+</div>)}
+</div></div>
+<noscript>{projects.map(p=><p><a href={'/projects/'+p.slug+'/'}>{p.title}</a></p>)}</noscript>
+</section>

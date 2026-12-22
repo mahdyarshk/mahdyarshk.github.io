@@ -1,0 +1,36 @@
+---
+import { projects } from '../../../data/portfolio';
+import Diagram from '../../../components/Diagram.astro';
+import Layout from '../../../layouts/SiteLayout.astro';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props;
+---
+<Layout title={`${project.title} | Mahdyar Shekari`} description={project.Tagline}>
+  <article class="case">
+    <a href={`/?project=${encodeURIComponent(project.slug)}#work`}>← Back to projects</a>
+    <h1>{project.title}<em>.</em></h1>
+    <p>{project.Tagline}</p>
+    <h2>Overview</h2>
+    <p>{project.Overview}</p>
+    <h2>Problem</h2>
+    <p>{project.Problem}</p>
+    <h2>Engineering approach</h2>
+    <p>{project['Engineering approach']}</p>
+    <h2>Architecture</h2>
+    <Diagram project={project} />
+    <h2>Engineering highlights</h2>
+    <ul>{project['Engineering highlights'].split('\n').map((line) => <li>{line.replace(/^-\s*/, '')}</li>)}</ul>
+    <h2>Engineering considerations</h2>
+    <p>{project['Engineering considerations']}</p>
+    <h2>My role</h2>
+    <p>{project['My role']}</p>
+    <h2>Technology stack</h2>
+    <p>{project['Technology stack']}</p>
+    <h2>Production status</h2>
+    <p>Production</p>
+  </article>
+</Layout>

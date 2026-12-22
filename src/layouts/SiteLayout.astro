@@ -1,0 +1,19 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+const {title="Mahdyar Shekari | Software Engineer | Backend & Platform",description="Software engineer focused on backend systems, platform engineering, software architecture, and device integration."} = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#05070b" /><meta name="description" content={description} />
+    <meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={url.href} /><meta property="og:locale" content="en_US" />
+    <link rel="canonical" href={url.href} /><link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230a66c2'/%3E%3Cpath d='m14 13 8 7-8 7m10 0h7' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: 'Mahdyar Shekari', jobTitle: 'Software Engineer | Backend & Platform', url: 'https://mahdyarshk.github.io/', email: 'mahdyarshk@gmail.com', address: { '@type': 'PostalAddress', addressLocality: 'Tehran', addressCountry: 'IR' }, sameAs: ['https://github.com/mahdyarshk', 'https://www.linkedin.com/in/mahdyarshk'] })} />
+  </head>
+  <body id="top"><script is:inline>try{const light=localStorage.getItem("ms-theme")==="light";document.body.classList.toggle("day",light);document.querySelector('meta[name="theme-color"]')?.setAttribute("content",light?"#f8fafc":"#05070b")}catch{}</script><a class="skip-link" href="#main">Skip to content</a><div class="site-shell"><SiteHeader /><main id="main" tabindex="-1"><slot /></main></div><script>import '../scripts/site.ts';</script></body>
+</html>

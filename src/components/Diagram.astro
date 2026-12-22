@@ -1,0 +1,14 @@
+---
+import { Monitor,Layers,Server,PanelsTopLeft,Database,Film,Cpu,Cloud,Smartphone,Settings,Activity,ListChecks,CircuitBoard,Phone,AudioLines,Radio,Terminal,Network,ScanSearch,FileText } from '@lucide/astro'
+import {projects,type Project} from '../data/portfolio'
+interface Props {project:Project}
+const {project}=Astro.props
+const icons=[[Monitor,Layers,Server],[PanelsTopLeft,Database,Film,Cpu],[Cloud,Smartphone,Settings],[Activity,ListChecks,CircuitBoard],[Phone,AudioLines,Radio,Network],[Terminal,Network,ScanSearch,FileText]][projects.findIndex(p=>p.slug===project.slug)]
+const flow=project['Architecture illustration']
+const labels=flow.split(/ [→↔] /)
+---
+<div class="diagram" role="img" aria-label={flow}>
+{labels.map((label,i)=>{const Icon=icons[i];return <div class="node"><Icon aria-hidden="true"/>{label}
+{i<labels.length-1&&<svg class="wire" viewBox="0 0 40 14" aria-hidden="true">
+<path d="M1 7H39M33 2L39 7L33 12"/>{flow.includes(label+' ↔')&&<path d="M7 2L1 7L7 12"/>}<circle cx="4" cy="7" r="2"/></svg>}</div>})}
+</div>
